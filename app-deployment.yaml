@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: visitor-app-deployment
+spec:
+  replicas: 3  # Run 3 copies for high availability
+  selector:
+    matchLabels:
+      app: visitor-app
+  template:
+    metadata:
+      labels:
+        app: visitor-app
+    spec:
+      containers:
+      - name: visitor-app
+        image: visitor-app:v1
+        imagePullPolicy: Never  # Use local image
+        ports:
+        - containerPort: 5000
+        env:
+        - name: REDIS_HOST
+          value: "redis-service"  # DNS name of the service
